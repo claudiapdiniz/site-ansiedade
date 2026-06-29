@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Ansiedade: Entenda o que está acontecendo com você</title>
+<style>
+
+/* ============================================================
+   RESET & TOKENS
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:              #F6F3EE;
+  --card:            #FCFAF8;
+  --white:           #FFFFFF;
+  --primary:         #7EA8B4;
+  --primary-soft:    #B8D4DB;
+  --primary-pale:    #DFF0F4;
+  --secondary:       #AFC8B5;
+  --secondary-soft:  #D4E8DA;
+  --warm:            #C4956A;
+  --warm-soft:       #EDD9C5;
+  --text:            #374151;
+  --text-light:      #6B7280;
+  --text-muted:      #9CA3AF;
+  --border:          #E5E0D8;
+  --border-faint:    #F0EBE3;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.page  { max-width: 660px; margin: 0 auto; padding: 0 24px; }
+.sep   { height: 1px; background: var(--border-faint); }
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 4.5vw, 36px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--text-light);
+  line-height: 1.85;
+  margin-bottom: 28px;
+}
+
+.whisper {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  letter-spacing: 0.3px;
+  padding: 12px 0;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.cta-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 17px 44px;
+  border-radius: 50px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  width: 100%;
+  max-width: 380px;
+}
+.cta-btn:hover {
+  background: #6A96A3;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(126,168,180,0.25);
+}
+
+.cta-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* ============================================================
+   1. HERO  ACOLHIMENTO
+   ============================================================ */
+.hero {
+  background: linear-gradient(175deg, #FFFFFF 0%, #F6F3EE 100%);
+  padding: 88px 24px 76px;
+  text-align: center;
+}
+
+.hero-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  opacity: 0.6;
+}
+.hero-logo span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-light);
+  text-transform: uppercase;
+}
+.hero-logo-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5.5vw, 48px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 22px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-light);
+  max-width: 460px;
+  margin: 0 auto 44px;
+  line-height: 1.75;
+}
+
+.hero-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.badge {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--card);
+  border: 1px solid var(--border-faint);
+  border-radius: 20px;
+  padding: 5px 14px;
+}
+
+/* ============================================================
+   2. COMO VOCÊ ESTÁ SE SENTINDO?
+   ============================================================ */
+.section { padding: 72px 24px; }
+.section-alt { background: var(--white); }
+
+.feeling-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.feeling-card {
+  background: var(--card);
+  border: 1px solid var(--border-faint);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.2s;
+}
+.feeling-card:hover { border-color: var(--primary-soft); }
+
+.feeling-pip {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  flex-shrink: 0;
+  margin-top: 9px;
+}
+
+.feeling-card p {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   3. POR QUE ISSO ACONTECE
+   ============================================================ */
+.body-text { font-size: 17px; color: var(--text-light); line-height: 1.85; }
+.body-text p { margin-bottom: 16px; }
+.body-text strong { color: var(--text); font-weight: 600; }
+
+.insight-box {
+  background: var(--primary-pale);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 24px;
+  margin: 28px 0;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   4. COMO O MAPA FUNCIONA
+   ============================================================ */
+.steps { display: grid; gap: 24px; margin-top: 32px; }
+
+.step {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 42px; height: 42px;
+  background: var(--primary-pale);
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid var(--primary-soft);
+}
+
+.step-body h4 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.step-body p {
+  font-size: 15px;
+  color: var(--text-light);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   5. OS CINCO PADRÕES EMOCIONAIS
+   ============================================================ */
+.profiles { display: grid; gap: 14px; margin-top: 28px; }
+
+.profile-card {
+  background: var(--card);
+  border: 1px solid var(--border-faint);
+  border-radius: 16px;
+  padding: 26px 24px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.profile-card:hover {
+  border-color: var(--secondary);
+  box-shadow: 0 4px 16px rgba(175,200,181,0.15);
+}
+
+.profile-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+
+.profile-card h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.profile-card p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   6. O QUE VOCÊ RECEBE
+   ============================================================ */
+.includes { display: grid; gap: 14px; margin-top: 28px; }
+
+.include-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--border-faint);
+  border-radius: 14px;
+}
+
+.include-icon {
+  width: 46px; height: 46px;
+  background: var(--secondary-soft);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.include-body h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.include-body p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.65;
+}
+
+.bonus-tag {
+  display: inline-block;
+  background: var(--warm-soft);
+  color: var(--warm);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 5px;
+  margin-bottom: 7px;
+}
+
+/* ============================================================
+   7. HISTÓRIAS
+   ============================================================ */
+.testimonials { display: grid; gap: 16px; margin-top: 28px; }
+
+.testimonial {
+  background: var(--card);
+  border: 1px solid var(--border-faint);
+  border-radius: 16px;
+  padding: 30px 26px;
+}
+
+.tq {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: var(--primary-soft);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.testimonial p {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+.testimonial .author {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* ============================================================
+   8. FAQ
+   ============================================================ */
+.faq { margin-top: 28px; }
+
+.faq-item {
+  border-bottom: 1px solid var(--border-faint);
+  padding: 22px 0;
+}
+.faq-item:first-child { border-top: 1px solid var(--border-faint); }
+
+.faq-item h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.faq-item p {
+  font-size: 15px;
+  color: var(--text-light);
+  line-height: 1.72;
+}
+
+/* ============================================================
+   9. OFERTA
+   ============================================================ */
+.price-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 44px 36px;
+  text-align: center;
+  margin-top: 32px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.04);
+}
+
+.price-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.price-old {
+  font-size: 18px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+
+.price-value {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.price-note {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+.price-list {
+  list-style: none;
+  text-align: left;
+  margin: 0 0 32px;
+  display: grid;
+  gap: 11px;
+}
+
+.price-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 15px;
+  color: var(--text-light);
+}
+
+.price-list li::before {
+  content: "✓";
+  color: var(--secondary);
+  font-weight: 700;
+  flex-shrink: 0;
+  font-size: 14px;
+  margin-top: 1px;
+}
+
+/* ============================================================
+   10. GARANTIA
+   ============================================================ */
+.guarantee-box {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--border-faint);
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 20px;
+}
+
+.guarantee-icon { font-size: 38px; flex-shrink: 0; }
+
+.guarantee-box h3 {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.guarantee-box p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+.final-section {
+  text-align: center;
+  padding: 80px 24px 88px;
+  background: var(--white);
+}
+
+.final-section h2 {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 18px;
+}
+
+.final-section .final-sub {
+  font-size: 17px;
+  color: var(--text-light);
+  margin-bottom: 40px;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+.final-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-faint);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   MOBILE — Abrangente
+   ============================================================ */
+
+/* Touch global */
+* { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+
+/* Tablet (até 768px) */
+@media (max-width: 768px) {
+  .page    { padding: 0 20px; }
+  .section { padding: 60px 20px; }
+  .hero    { padding: 76px 20px 64px; }
+}
+
+/* Mobile (até 600px) */
+@media (max-width: 600px) {
+  .page { padding: 0 18px; }
+
+  /* Hero */
+  .hero          { padding: 52px 18px 52px; }
+  .hero h1       { font-size: 22px; line-height: 1.25; margin-bottom: 16px; white-space: nowrap; }
+  .hero-sub      { font-size: 16px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-logo     { margin-bottom: 24px; }
+  .hero-badges   { gap: 8px; margin-top: 14px; }
+  .badge         { font-size: 11px; padding: 5px 11px; }
+
+  /* Seções */
+  .section { padding: 48px 18px; }
+
+  /* Tipografia */
+  h2         { font-size: 23px; line-height: 1.3; margin-bottom: 14px; }
+  .lead      { font-size: 15px; margin-bottom: 20px; line-height: 1.75; }
+  .body-text { font-size: 15px; }
+  .eyebrow   { font-size: 10px; margin-bottom: 12px; }
+  .whisper   { font-size: 12px; }
+
+  /* Feeling cards */
+  .feeling-card   { padding: 15px 16px; gap: 11px; border-radius: 11px; }
+  .feeling-card p { font-size: 15px; }
+  .feeling-pip    { margin-top: 8px; }
+  .feeling-grid   { gap: 8px; margin-top: 20px; }
+
+  /* Insight box */
+  .insight-box { font-size: 14px; padding: 16px 18px; }
+
+  /* Steps */
+  .steps         { gap: 18px; margin-top: 24px; }
+  .step          { gap: 14px; }
+  .step-num      { width: 36px; height: 36px; font-size: 14px; flex-shrink: 0; }
+  .step-body h4  { font-size: 15px; }
+  .step-body p   { font-size: 14px; }
+
+  /* Perfis */
+  .profiles      { gap: 10px; margin-top: 20px; }
+  .profile-card  { padding: 18px 16px; border-radius: 12px; }
+  .profile-card h3 { font-size: 16px; margin-bottom: 6px; }
+  .profile-card p  { font-size: 13px; }
+  .profile-num   { font-size: 10px; margin-bottom: 6px; }
+
+  /* Inclui */
+  .includes      { gap: 10px; margin-top: 20px; }
+  .include-item  { padding: 16px; gap: 13px; border-radius: 12px; }
+  .include-icon  { width: 40px; height: 40px; font-size: 18px; border-radius: 9px; }
+  .include-body h4 { font-size: 15px; }
+  .include-body p  { font-size: 13px; }
+
+  /* Depoimentos */
+  .testimonials  { gap: 10px; margin-top: 20px; }
+  .testimonial   { padding: 20px 18px; border-radius: 12px; }
+  .testimonial p { font-size: 14px; line-height: 1.75; }
+  .tq            { font-size: 28px; margin-bottom: 6px; }
+  .testimonial .author { font-size: 12px; }
+
+  /* FAQ */
+  .faq-item    { padding: 16px 0; }
+  .faq-item h4 { font-size: 15px; margin-bottom: 8px; min-height: 44px; display: flex; align-items: center; }
+  .faq-item p  { font-size: 14px; line-height: 1.65; }
+
+  /* Oferta */
+  .price-box    { padding: 28px 18px; border-radius: 16px; margin-top: 24px; }
+  .price-value  { font-size: 46px; }
+  .price-label  { font-size: 10px; letter-spacing: 1px; margin-bottom: 10px; }
+  .price-note   { font-size: 13px; margin-bottom: 20px; }
+  .price-list   { gap: 10px; margin-bottom: 24px; }
+  .price-list li { font-size: 14px; }
+
+  /* Botão CTA */
+  .cta-btn { font-size: 15px; padding: 15px 28px; max-width: 100%; border-radius: 14px; }
+  .cta-sub { font-size: 11px; margin-top: 10px; }
+
+  /* Final CTA */
+  .final-section       { padding: 52px 18px 80px; }
+  .final-section h2    { font-size: 23px; }
+  .final-section .final-sub { font-size: 15px; margin-bottom: 28px; }
+  .final-note          { font-size: 12px; }
+
+  /* Footer */
+  footer { padding: 22px 18px; font-size: 11px; }
+
+  /* Espaço para sticky CTA */
+  body { padding-bottom: 82px; }
+}
+
+/* Telas muito pequenas (até 375px) */
+@media (max-width: 375px) {
+  .hero h1  { font-size: 19px; }
+  h2        { font-size: 21px; }
+  .price-value { font-size: 40px; }
+  .page     { padding: 0 14px; }
+  .section  { padding: 40px 14px; }
+  .hero     { padding: 44px 14px 44px; }
+}
+
+/* ============================================================
+   STICKY BOTTOM CTA (mobile only)
+   ============================================================ */
+.sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--white);
+  border-top: 1px solid var(--border-faint);
+  padding: 10px 18px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.07);
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.sticky-cta.visible { transform: translateY(0); }
+
+.sticky-cta-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sticky-cta-info {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.sticky-cta-price {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+.sticky-cta-note {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+.sticky-cta-btn {
+  flex: 1;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 20px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 48px;
+}
+.sticky-cta-btn:active { background: #6A96A3; transform: scale(0.98); }
+
+@media (max-width: 600px) {
+  .sticky-cta { display: block; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     1. HERO  ACOLHIMENTO
+════════════════════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="page">
+
+    <div class="hero-logo">
+      <div class="hero-logo-dot"></div>
+      <span>Mapa de Ansiedade</span>
+    </div>
+
+    <h1>Vamos entender isso juntos.</h1>
+
+    <p class="hero-sub">
+      Descubra seu padrão emocional, receba um plano de 7 dias<br>
+      e seja acompanhado por uma IA que conversa, não palestra.
+    </p>
+
+    <button class="cta-btn">Quero começar minha jornada</button>
+
+    <div class="hero-badges">
+      <span class="badge">7 dias de acompanhamento</span>
+      <span class="badge">IA acolhedora</span>
+      <span class="badge">No seu ritmo</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     2. COMO VOCÊ ESTÁ SE SENTINDO?
+════════════════════════════════════════════════════════════ -->
+<div class="section page">
+
+  <span class="eyebrow">Como você está</span>
+  <h2>Talvez você se reconheça em alguns desses sentimentos.</h2>
+  <p class="lead">Não precisa ser todos. Às vezes um já é suficiente.</p>
+
+  <div class="feeling-grid">
+    <div class="feeling-card">
+      <div class="feeling-pip"></div>
+      <p>Você acorda já cansado, mesmo tendo dormido o suficiente. Como se a mente nunca tivesse descansado de verdade.</p>
+    </div>
+    <div class="feeling-card">
+      <div class="feeling-pip"></div>
+      <p>Existe uma preocupação constante sem uma causa clara. Você sabe que "não tem motivo", mas o peso continua lá.</p>
+    </div>
+    <div class="feeling-card">
+      <div class="feeling-pip"></div>
+      <p>Aquela sensação de estar sempre esperando algo dar errado. Um problema que ainda não chegou, mas parece inevitável.</p>
+    </div>
+    <div class="feeling-card">
+      <div class="feeling-pip"></div>
+      <p>Você já tentou respiração, meditação, exercício. Às vezes ajuda um pouco. Mas nada transforma de verdade.</p>
+    </div>
+    <div class="feeling-card">
+      <div class="feeling-pip"></div>
+      <p>No fundo, você sente que ainda não entendeu algo fundamental sobre o que acontece dentro de você.</p>
+    </div>
+  </div>
+
+  <p class="whisper" style="margin-top: 28px;">Respire. Você está no lugar certo.</p>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     3. POR QUE ISSO ACONTECE?
+════════════════════════════════════════════════════════════ -->
+<div class="section section-alt page">
+
+  <span class="eyebrow">Por que isso acontece</span>
+  <h2>A ansiedade não é uma falha sua.</h2>
+
+  <div class="body-text">
+    <p>É o sistema nervoso fazendo exatamente o que foi programado para fazer: proteger você. Em alguns padrões, ele apenas dispara com mais sensibilidade do que o necessário.</p>
+    <p>Não por fraqueza. Não por falta de força de vontade. Por padrão.</p>
+  </div>
+
+  <div class="insight-box">
+    É por isso que a respiração 4-7-8 alivia uma pessoa e deixa outra ainda mais agitada. É por isso que a meditação silenciosa funciona para alguns e piora para outros.<br><br>
+    <strong>Não existe técnica universal. Existe a técnica certa para o seu padrão.</strong>
+  </div>
+
+  <div class="body-text">
+    <p>Você não falhou nas técnicas. As técnicas foram escolhidas para um padrão diferente do seu.</p>
+  </div>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     4. COMO O MAPA FUNCIONA
+════════════════════════════════════════════════════════════ -->
+<div class="section page">
+
+  <span class="eyebrow">Como funciona</span>
+  <h2>Simples. No seu ritmo.</h2>
+  <p class="lead">15 minutos para começar. Uma jornada de 7 dias para transformar o que você entendeu em algo que você sente.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Responda 15 perguntas</h4>
+        <p>Perguntas simples e diretas. Não existe resposta certa. O que importa é o que é verdade para você neste momento.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Descubra seu padrão emocional</h4>
+        <p>O sistema identifica qual dos 5 padrões está mais ativo em você, com clareza, sem jargão clínico, sem julgamento.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Receba seu plano personalizado</h4>
+        <p>Um guia de 7 dias feito para o seu padrão específico. O que funciona para você, o que drena sua energia, e por onde começar hoje.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Seja acompanhado por uma IA durante 7 dias</h4>
+        <p>Cada dia, uma reflexão curta, um exercício de 3 minutos e uma conversa com a IA. Ela não entrega respostas prontas. Ela te ajuda a perceber o que já está dentro de você.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="whisper" style="margin-top: 32px;">Sem pressa. Você pode responder no seu tempo.</p>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     5. OS CINCO PADRÕES EMOCIONAIS
+════════════════════════════════════════════════════════════ -->
+<div class="section section-alt page">
+
+  <span class="eyebrow">Os cinco padrões emocionais</span>
+  <h2>Você se reconhece em algum deles?</h2>
+  <p class="lead">Cada padrão tem gatilhos próprios, reações próprias e técnicas que realmente funcionam para ele. Não existe padrão melhor ou pior.</p>
+
+  <div class="profiles">
+    <div class="profile-card">
+      <div class="profile-num">Padrão 1</div>
+      <h3>A mente que vai na frente</h3>
+      <p>O pensamento já está no futuro quando o presente ainda nem aconteceu. Antecipar é uma forma de proteção, mas também um peso constante que nunca desliga.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-num">Padrão 2</div>
+      <h3>O peso de ser avaliado</h3>
+      <p>Cada olhar, cada entrega, cada palavra pode parecer um julgamento. A tensão aparece quando existe alguém de olho, real ou imaginado.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-num">Padrão 3</div>
+      <h3>O cansaço de estar com pessoas</h3>
+      <p>As interações drenam mais do que deveriam. Não é introversão. É um sistema nervoso que aprendeu a se proteger no contato com o outro.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-num">Padrão 4</div>
+      <h3>A tensão que não tem nome</h3>
+      <p>Por fora, tudo parece bem. Por dentro, o corpo sabe que algo está diferente. Uma tensão constante, silenciosa, sem uma causa que você consegue apontar.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-num">Padrão 5</div>
+      <h3>A preocupação que flutua</h3>
+      <p>A ansiedade está lá, mas muda de assunto o tempo todo. Não tem um gatilho fixo. Ela apenas existe, presente, como um ruído de fundo que nunca some.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     6. O QUE VOCÊ RECEBE
+════════════════════════════════════════════════════════════ -->
+<div class="section page">
+
+  <span class="eyebrow">O que você recebe</span>
+  <h2>Uma jornada completa de autoconhecimento.</h2>
+
+  <div class="includes">
+    <div class="include-item">
+      <div class="include-icon">📋</div>
+      <div class="include-body">
+        <h4>Quiz de mapeamento emocional</h4>
+        <p>15 perguntas baseadas em padrões clínicos reconhecidos. Simples de responder, profundas na análise. Sem diagnóstico médico. Com clareza prática.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">🗺️</div>
+      <div class="include-body">
+        <h4>Resultado visual do seu padrão</h4>
+        <p>Uma tela inteira dedicada ao seu padrão predominante. Seus gatilhos específicos, como isso aparece no corpo, o que costuma ajudar e como o seu sistema nervoso está operando.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">🗓️</div>
+      <div class="include-body">
+        <h4>Plano personalizado de 7 dias</h4>
+        <p>Cada dia tem uma reflexão, um exercício de 3 minutos e uma pergunta. Tudo adaptado ao seu padrão específico. Não a uma pessoa genérica.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">💬</div>
+      <div class="include-body">
+        <h4>IA acolhedora por 7 dias</h4>
+        <p>A cada dia, você conversa com uma IA que conduz, não palestra. Ela faz perguntas, reflete o que você disse e te ajuda a perceber o que já existe dentro de você.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">📈</div>
+      <div class="include-body">
+        <div class="bonus-tag">Bônus</div>
+        <h4>Gráfico de evolução emocional</h4>
+        <p>Ao longo dos 7 dias, seu humor, energia e ansiedade são registrados. No sétimo dia, você vê sua própria linha de evolução. É o tipo de evidência que nenhum texto consegue dar.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     7. HISTÓRIAS DE QUEM FEZ
+════════════════════════════════════════════════════════════ -->
+<div class="section section-alt page">
+
+  <span class="eyebrow">Histórias de quem fez</span>
+  <h2>O que mudou depois de entender o próprio padrão.</h2>
+
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="tq">"</div>
+      <p>Fiz terapia por dois anos e ninguém nunca nomeou o que eu sentia dessa forma. Quando entendi que meu padrão é de antecipação e não de performance. Tudo ficou mais claro. Em três dias.</p>
+      <div class="author">Camila R., 34 anos, São Paulo</div>
+    </div>
+    <div class="testimonial">
+      <div class="tq">"</div>
+      <p>Eu achava que odiava meditação porque era frescura minha. Descobri que o meu padrão piora com silêncio forçado. Aprendi o que funciona para mim. E agora consigo dormir.</p>
+      <div class="author">Marcos T., 28 anos, Belo Horizonte</div>
+    </div>
+    <div class="testimonial">
+      <div class="tq">"</div>
+      <p>O Mapa não me deu uma fórmula mágica. Me deu entendimento. E entendimento, para mim, foi o começo de parar de lutar contra mim mesma.</p>
+      <div class="author">Ana Paula S., 41 anos, Curitiba</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     8. PERGUNTAS FREQUENTES
+════════════════════════════════════════════════════════════ -->
+<div class="section page">
+
+  <span class="eyebrow">Dúvidas frequentes</span>
+  <h2>Estamos aqui para responder.</h2>
+
+  <div class="faq">
+    <div class="faq-item">
+      <h4>Isso é um diagnóstico médico?</h4>
+      <p>Não. O Mapa de Ansiedade é uma ferramenta de autoconhecimento baseada em padrões clínicos. Não substitui avaliação médica ou acompanhamento psicológico. Não pretende substituir.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Em quanto tempo começo a usar?</h4>
+      <p>Imediatamente após o pagamento. Você responde as 15 perguntas, recebe o resultado na tela e já pode iniciar o Dia 1 da sua jornada. Sem espera, sem e-mail, sem cadastro extra.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Como funciona a conversa com a IA?</h4>
+      <p>Cada dia da jornada termina com uma janela de conversa. A IA faz perguntas curtas baseadas no que você registrou naquele dia. Ela não dá conselhos genéricos: ela conduz a partir do que você disse. É como um diário emocional que responde.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Precisa baixar algum aplicativo?</h4>
+      <p>Não. Funciona direto no navegador do celular ou do computador. Você abre, usa e fecha quando quiser.</p>
+    </div>
+    <div class="faq-item">
+      <h4>E se eu tiver ansiedade mais intensa?</h4>
+      <p>O Mapa é indicado para pessoas que querem compreender seus padrões emocionais. Em casos de ansiedade severa ou crises frequentes, o acompanhamento profissional é fundamental. O Mapa pode ser um complemento, não um substituto.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Vou receber e-mails depois?</h4>
+      <p>Não. Você acessa o seu espaço dentro do aplicativo. Sem sequências de e-mail, sem notificações invasivas, sem automações que perturbam.</p>
+    </div>
+    <div class="faq-item">
+      <h4>O que acontece depois dos 7 dias?</h4>
+      <p>No sétimo dia, você recebe seu gráfico de evolução emocional completo. A partir daí, você pode relembrar o conteúdo quando quiser. Novos módulos de aprofundamento estarão disponíveis para quem quiser continuar a jornada.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     9. OFERTA
+════════════════════════════════════════════════════════════ -->
+<div class="section section-alt page">
+
+  <span class="eyebrow">Quando estiver pronto</span>
+  <h2>Mapa de Ansiedade.</h2>
+  <p class="lead">A jornada completa: do entendimento ao acompanhamento. 7 dias para começar a se sentir diferente.</p>
+
+  <div class="price-box">
+    <p class="price-label">Acesso completo · Pagamento único</p>
+    <div class="price-old">De R$ 197</div>
+    <div class="price-value">R$ 47</div>
+    <p class="price-note">Uma vez. Sem assinatura. Sem mensalidade.</p>
+
+    <ul class="price-list">
+      <li>Quiz de mapeamento emocional (15 perguntas)</li>
+      <li>Resultado visual completo do seu padrão</li>
+      <li>Plano personalizado de 7 dias</li>
+      <li>IA acolhedora por 7 dias (conversa diária)</li>
+      <li>Gráfico de evolução emocional (bônus)</li>
+      <li>Acesso imediato, direto no celular</li>
+    </ul>
+
+    <button class="cta-btn">Quero começar minha jornada</button>
+    <p class="cta-sub">Acesso imediato · Funciona no celular · Sem baixar app</p>
+  </div>
+
+</div>
+
+<div class="sep"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FINAL CTA
+════════════════════════════════════════════════════════════ -->
+<div class="final-section page">
+  <h2>Você já carregou isso<br>tempo suficiente.</h2>
+  <p class="final-sub">
+    Entender o próprio padrão não resolve tudo de uma vez.<br>
+    Mas é o começo de parar de lutar contra si mesmo.
+  </p>
+  <button class="cta-btn">Começar agora</button>
+  <p class="final-note">R$ 47 · pagamento único</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer>
+  <p><strong>Mapa de Ansiedade</strong> · Ferramenta de autoconhecimento</p>
+  <p>Não é diagnóstico médico · Não substitui acompanhamento profissional</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STICKY MOBILE CTA
+════════════════════════════════════════════════════════════ -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-info">
+      <span class="sticky-cta-price">R$ 47</span>
+      <span class="sticky-cta-note">pagamento único</span>
+    </div>
+    <button class="sticky-cta-btn">Quero começar minha jornada</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var bar  = document.getElementById('stickyCta');
+    var hero = document.querySelector('.hero');
+    if (!bar || !hero) return;
+    var obs = new IntersectionObserver(function(entries) {
+      bar.classList.toggle('visible', !entries[0].isIntersecting);
+    }, { threshold: 0.15 });
+    obs.observe(hero);
+  })();
+</script>
+
+</body>
+</html>
